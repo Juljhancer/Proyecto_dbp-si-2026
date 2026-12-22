@@ -1,45 +1,268 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800;900&display=swap');
+
+:root {
+    --hierro: #232b35;   
+    --piedra: #2e3844;   
+    --linea: #3d4958;   
+    --escarcha: #e6ecf1; 
+    --bruma: #aab6c2;    
+    --bronce: #d29a55;  
+    --bronce-claro: #e3b277;
+    --tinta: #1a1f26;   
+
+    --titulos: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+    --lectura: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Base ---------- */
 .cuerpo {
-    display: grid;
-    grid-template-rows: auto auto auto auto;
-
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--hierro);
+    color: var(--escarcha);
+    font-family: var(--lectura);
+    font-size: 1.0625rem;
+    line-height: 1.65;
 }
 
+.texto {
+    max-width: 62ch;
+    margin: 0 0 1rem;
+}
+
+.h2 {
+    margin: 0.5rem 0 1rem;
+    font-family: var(--titulos);
+    font-size: clamp(1.4rem, 3.5vw, 1.95rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    color: var(--bronce);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--escarcha);
+    outline-offset: 3px;
+}
+
+/* ---------- Cabecera ---------- */
 .cabeza {
-    display: grid;
-    grid-template-rows: auto auto auto auto;
+    padding: 3rem 1.25rem 2.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--linea);
+    background-color: var(--hierro);
+    background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 7px);
 }
 
-.menu {
-    display: grid;
-    grid-template-rows: auto auto auto auto;
+.cabeza img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 9rem;
+    max-height: 9rem;
+    margin: 0 auto 1.25rem;
+}
+
+.h1 {
+    margin: 0;
+    font-family: var(--titulos);
+    font-size: clamp(3.25rem, 11vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    color: var(--escarcha);
+}
+
+/* barra con discos bajo el título */
+.h1::after {
+    content: "";
+    display: block;
+    width: 12rem;
+    height: 1.5rem;
+    margin: 1rem auto 0.75rem;
+    background:
+        linear-gradient(var(--bronce), var(--bronce)) left center / 0.55rem 100% no-repeat,
+        linear-gradient(var(--bronce), var(--bronce)) left 0.8rem center / 0.35rem 70% no-repeat,
+        linear-gradient(var(--bronce), var(--bronce)) right 0.8rem center / 0.35rem 70% no-repeat,
+        linear-gradient(var(--bronce), var(--bronce)) right center / 0.55rem 100% no-repeat,
+        linear-gradient(var(--bronce), var(--bronce)) center / 100% 0.25rem no-repeat;
+}
+
+.cabeza .texto {
+    margin: 0 auto 1.75rem;
+}
+
+/* ---------- Enlaces de la cabecera ---------- */
+.menu .h3 {
+    margin: 0 0 0.75rem;
+    font-family: var(--titulos);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--bruma);
+}
+
+.Ordenado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.Enlances {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    border: 2px solid var(--bronce);
+    border-radius: 0.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--bronce);
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.Enlances:hover {
+    background: var(--bronce);
+    color: var(--tinta);
 }
 
 .mitad {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    align-items: flex-start;
-    padding: 20px;
-}
-
-
-.izq {
     flex: 1;
-    padding: 15px;
-    border-radius: 8px;
+    width: min(100% - 2.5rem, 68rem);
+    margin: 0 auto;
+    padding: 3rem 0;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3rem;
+    align-items: start;
 }
 
+.izq .h2 {
+    margin-top: 0;
+}
+
+.izq .texto {
+    color: var(--escarcha);
+}
 
 .der {
-    flex: 1;
-    padding: 15px;
-    border-radius: 8px;
-    background-color: rgb(75, 75, 74);
+    padding: 2rem;
+    background: var(--piedra);
+    border-radius: 0.25rem;
 }
 
-.pie {
-    padding: 10px;
+h2.e {
+    margin: 0 0 1.5rem;
+    font-family: var(--titulos);
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--escarcha);
 }
-.e{
-    color: rgb(236, 232, 232);
+
+ol.e {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a.e {
+    display: block;
+    padding: 0.9rem 1.25rem;
+    border: 2px solid var(--bronce);
+    border-radius: 0.25rem;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--bronce);
+    transition: background-color 0.15s, color 0.15s;
+}
+
+a.e:hover {
+    background: var(--bronce);
+    color: var(--tinta);
+}
+
+ol.e li:last-child a.e {
+    background: var(--bronce);
+    color: var(--tinta);
+}
+
+ol.e li:last-child a.e:hover {
+    background: var(--bronce-claro);
+    border-color: var(--bronce-claro);
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--bruma);
+    background: var(--piedra);
+    border-top: 1px solid var(--linea);
+}
+
+.pie .texto {
+    margin: 0 auto 0.5rem;
+}
+
+.pie ol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 52rem) {
+    .cabeza {
+        padding: 2rem 1rem 1.75rem;
+    }
+
+    .mitad {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem 0;
+    }
+
+    .der {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 30rem) {
+    .Ordenado {
+        flex-direction: column;
+    }
+
+    .Enlances {
+        display: block;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Enlances,
+    a.e {
+        transition: none;
+    }
 }
